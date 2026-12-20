@@ -147,8 +147,7 @@ def save_gzipped_xml(tree, filepath):
             xml_bytes = xml_full_string.encode('utf-8'); logging.debug("Adding DOCTYPE to XML output.")
         else:
             xml_bytes = ET.tostring(tree.getroot(), encoding='UTF-8', xml_declaration=True); logging.debug("Saving XML without DOCTYPE.")
-        with open(filepath, 'wb') as f:
-    f.write(xml_bytes)
+        with open(filepath, 'wb') as f:f.write(xml_bytes)
         logging.info(f"Gzipped EPG XML file saved: {filepath}")
     except Exception as e: logging.error(f"Error writing gzipped EPG file {filepath}: {e}")
 
