@@ -134,7 +134,7 @@ def ensure_output_dir():
         try: os.makedirs(OUTPUT_DIR)
         except OSError as e: logging.error(f"Failed to create directory {OUTPUT_DIR}: {e}"); raise
 
-ADD_XMLTV_DOCTYPE = True # Keep DOCTYPE addition
+ADD_XMLTV_DOCTYPE = False # Keep DOCTYPE addition
 
 def save_gzipped_xml(tree, filepath):
     """Saves the ElementTree XML to a gzipped file, optionally adding DOCTYPE."""
@@ -146,7 +146,8 @@ def save_gzipped_xml(tree, filepath):
 {xml_partial_string}'''
             xml_bytes = xml_full_string.encode('utf-8'); logging.debug("Adding DOCTYPE to XML output.")
         else:
-            xml_bytes = ET.tostring(tree.getroot(), encoding='UTF-8', xml_declaration=True); logging.debug("Saving XML without DOCTYPE.")
+            xml_bytes = ET.indent(tree, space="  ")
+            ET.tostring(tree.getroot(), encoding='UTF-8', xml_declaration=True); logging.debug("Saving XML without DOCTYPE.")
         with open(filepath, 'wb') as f:f.write(xml_bytes)
         logging.info(f"Gzipped EPG XML file saved: {filepath}")
     except Exception as e: logging.error(f"Error writing gzipped EPG file {filepath}: {e}")
