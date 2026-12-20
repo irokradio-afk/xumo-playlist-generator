@@ -421,17 +421,22 @@ if __name__ == "__main__":
 
     logging.info(f"Proceeding with {len(final_channel_list_with_streams)} channels confirmed to have stream URLs.")
 
-    # Step 3: Fetch EPG Data (Using new hourly method)
+        # Step 3: Fetch EPG Data (Using new hourly Valencia method)
+    logging.info("Step 3: Fetching EPG data...")
     epg_data = fetch_epg_data(final_channel_list_with_streams)
 
-    # Step 4: Generate EPG XML
-    epg_tree = generate_epg_xml(final_channel_list_with_streams, epg_data)
-
-    # Step 5: Generate M3U Playlist
+    # Step 4: Generate M3U and EPG XML
+    logging.info("Step 4: Generating M3U and EPG XML files...")
     m3u_content = generate_m3u_playlist(final_channel_list_with_streams)
+    epg_xml_tree = generate_epg_xml(final_channel_list_with_streams, epg_data)
 
-    # Step 6: Save Files
-    save_m3u(m3u_content, os.path.join(OUTPUT_DIR, PLAYLIST_FILENAME))
-    save_gzipped_xml(epg_tree, os.path.join(OUTPUT_DIR, EPG_FILENAME))
+    # Step 5: Save Files
+    logging.info("Step 5: Saving output files...")
+    m3u_filepath = os.path.join(OUTPUT_DIR, PLAYLIST_FILENAME)
+    epg_filepath = os.path.join(OUTPUT_DIR, EPG_FILENAME)
+    save_m3u(m3u_content, m3u_filepath)
+    save_gzipped_xml(epg_xml_tree, epg_filepath)
+
+    logging.info("--- Xumo Scraper Finished Successfully ---")
 
     logging.info("--- Xumo Scraper Finished Successfully ---")
